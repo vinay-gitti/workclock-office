@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Work Clock — a simple work-hours calculator for any office.">
+  <title>Work Clock</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="company">YOUR <span>OFFICE</span></div>
+      <h1>Work <span>Clock</span></h1>
+    </header>
+
+    <section class="calculator" aria-label="Work time calculator">
+      <div class="field-label" id="inTimeLabel">Office In-Time</div>
+      <div class="entry-row">
+        <div class="time-picker" role="group" aria-labelledby="inTimeLabel">
+          <select id="hourSelect" aria-label="Hour"></select>
+          <span class="time-separator">:</span>
+          <select id="minuteSelect" aria-label="Minute"></select>
+          <select id="periodSelect" aria-label="AM or PM">
+            <option value="AM">AM</option>
+            <option value="PM">PM</option>
+          </select>
+        </div>
+        <button id="nowButton" type="button">Use current time</button>
+      </div>
+      <details class="rules">
+        <summary>
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>
+          <span>Change office hours</span>
+        </summary>
+        <div class="rules-panel">
+          <div class="rule" role="group" aria-labelledby="workRuleLabel">
+            <span class="rule-label" id="workRuleLabel">Working hours</span>
+            <select id="workHours" aria-label="Working hours, hours"></select>
+            <select id="workMinutes" aria-label="Working hours, minutes"></select>
+          </div>
+          <div class="rule" role="group" aria-labelledby="superRuleLabel">
+            <span class="rule-label" id="superRuleLabel">SuperPower hours</span>
+            <select id="superHours" aria-label="SuperPower hours, hours"></select>
+            <select id="superMinutes" aria-label="SuperPower hours, minutes"></select>
+          </div>
+          <div class="rule" role="group" aria-labelledby="countRuleLabel">
+            <span class="rule-label" id="countRuleLabel">SuperPower uses</span>
+            <select id="superCount" aria-label="SuperPower uses per month"></select>
+            <span class="rule-unit">per month</span>
+          </div>
+          <div class="rules-footer">
+            <span>Saved on this device</span>
+            <button id="resetRules" type="button">Reset to default</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="results">
+        <article class="result regular">
+          <div class="result-label"><span class="dot"></span> REGULAR EXIT</div>
+          <div class="result-time" id="regularTime">05:46 <small>PM</small></div>
+          <div class="result-duration" id="regularDuration">8 hours 30 minutes</div>
+        </article>
+
+        <article class="result superpower">
+          <div class="result-label"><span class="sparkle">✦</span> <span id="superLabel">SUPERPOWER OF 7 HOURS</span></div>
+          <div class="result-time" id="superTime">04:16 <small>PM</small></div>
+          <div class="result-duration" id="superDuration">Available 3 times per month</div>
+        </article>
+      </div>
+      <p class="date-note" id="nextDayNote" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="disclaimer">
+    Work Clock is an independent personal-use tool and is
+    not affiliated with, endorsed by, sponsored by, or officially
+    associated with any company or employer. It is intended solely for
+    personal work-time calculations and is not an official
+    attendance, payroll, or HR system.
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
