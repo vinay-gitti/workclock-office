@@ -37,6 +37,12 @@ button:hover{text-decoration:underline}
 .superpower .result-label{font-size:10px;letter-spacing:1px;gap:7px}
 .superpower .sparkle{font-size:16px}
 .superpower .result-time{font-size:clamp(28px,4.6vw,37px);letter-spacing:-1.2px;margin:12px 0 4px}
+.super-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
+.used-tick{display:inline-flex;align-items:center;gap:6px;padding:5px 0;font-size:12px;font-weight:600;color:#fff;cursor:pointer}
+.used-tick input{width:16px;height:16px;margin:0;accent-color:#ffe17b;cursor:pointer}
+.used-tick input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.used-tick:has(input:disabled){opacity:.55;cursor:default}
+.used-tick input:disabled{cursor:default}
 .rules{font-size:12px;color:#9aabc0}
 .rules summary{position:absolute;top:22px;right:30px;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;font-size:13px;font-weight:600;color:#dce8f8;background:#1c304b;border:1px solid #4a658a;border-radius:10px;cursor:pointer;list-style:none}
 .rules summary::-webkit-details-marker{display:none}

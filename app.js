@@ -12,9 +12,11 @@ const workMinutes = document.getElementById('workMinutes');
 const superHours = document.getElementById('superHours');
 const superMinutes = document.getElementById('superMinutes');
 const superCount = document.getElementById('superCount');
+const usedToday = document.getElementById('usedToday');
 
 const STORAGE_KEY = 'workClockTceInTime'; // Original key, kept so existing users keep today's time.
 const RULES_KEY = 'workClockRules';
+const USED_KEY = 'workClockSuperPowerDates';
 const DEFAULT_RULES = { work: 510, superpower: 420, count: 3 }; // Durations in minutes.
 
 function localDateKey() {
@@ -122,6 +124,34 @@ function saveTodayTime() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (error) { /* Storage may be unavailable in private browsing. */ }
 }
 
+function loadUsedDates(fallback) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(USED_KEY) || '[]');
+    return Array.isArray(saved) ? saved.filter(date => typeof date === 'string') : [];
+  } catch (error) { return fallback; /* Storage may be unavailable or unreadable. */ }
+}
+
+function handleUsedChange() {
+  const today = localDateKey();
+  const month = today.slice(0, 7);
+  // Only this month is needed, so older dates are dropped here.
+  usedDates = loadUsedDates(usedDates).filter(date => date.startsWith(month) && date !== today);
+  if (usedToday.checked) usedDates.push(today);
+  try { localStorage.setItem(USED_KEY, JSON.stringify(usedDates)); } catch (error) { /* Storage may be unavailable in private browsing. */ }
+  calculate();
+}
+
+function renderSuperPowerUse(count) {
+  const today = localDateKey();
+  const used = new Set(usedDates.filter(date => date.startsWith(today.slice(0, 7)))).size;
+  const left = Math.max(0, count - used);
+  usedToday.checked = usedDates.includes(today);
+  usedToday.disabled = left === 0 && !usedToday.checked;
+  superDuration.textContent = used
+    ? `${left} of ${count} left this month`
+    : `Available ${count} ${count === 1 ? 'time' : 'times'} per month`;
+}
+
 function calculate() {
   const start = getSelectedMinutes();
   const rules = getRules();
@@ -129,7 +159,7 @@ function calculate() {
   superTime.innerHTML = formatTime(start + rules.superpower);
   regularDuration.textContent = formatDuration(rules.work);
   superLabel.textContent = `SUPERPOWER OF ${formatDuration(rules.superpower).toUpperCase()}`;
-  superDuration.textContent = `Available ${rules.count} ${rules.count === 1 ? 'time' : 'times'} per month`;
+  renderSuperPowerUse(rules.count);
 
   const regularNextDay = start + rules.work >= 1440;
   const superNextDay = start + rules.superpower >= 1440;
@@ -147,6 +177,7 @@ function handleTimeChange() {
 populatePickers();
 populateRules();
 setRules(loadRules());
+let usedDates = loadUsedDates([]);
 
 let initialMinutes = 9 * 60 + 16; // Default in-time when no time has been saved for today.
 try {
@@ -159,6 +190,13 @@ setSelectedTime(Math.floor(initialMinutes / 60), initialMinutes % 60);
 
 [hourSelect, minuteSelect, periodSelect].forEach(control => control.addEventListener('change', handleTimeChange));
 [workHours, workMinutes, superHours, superMinutes, superCount].forEach(control => control.addEventListener('change', handleRulesChange));
+usedToday.addEventListener('change', handleUsedChange);
+// Refresh when the app is reopened, so a new day or month is picked up.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  usedDates = loadUsedDates(usedDates);
+  calculate();
+});
 document.getElementById('resetRules').addEventListener('click', () => {
   setRules(DEFAULT_RULES);
   handleRulesChange();
